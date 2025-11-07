@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<title>Entrevistas Psicología</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f2f6fa;
+}
+header {
+  background: #004b79;
+  color: white;
+  text-align: center;
+  padding: 14px;
+  font-size: 28px;
+  font-weight: bold;
+}
+.contenedor {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  padding: 20px;
+  height: calc(100vh - 70px);
+}
+.caja {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  border: 4px solid transparent;
+}
+
+.verde { border-color: #2ecc71; }
+.amarillo { border-color: #f1c40f; }
+.rojo { border-color: #e74c3c; }
+.azul { border-color: #3498db; }
+.morado { border-color: #9b59b6; }
+
+.titulo {
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+.nombre {
+  text-align: center;
+  font-size: 32px;
+  font-weight: bold;
+  color: #003b5c;
+  min-height: 52px;
+}
+.indicacion {
+  text-align: center;
+  font-size: 18px;
+  color: #2d3d4a;
+  margin-bottom: 12px;
+}
+input {
+  font-size: 18px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #888;
+  text-align: center;
+  margin-bottom: 12px;
+}
+.botonSonido {
+  background: #2ecc71;
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+</style>
+</head>
+<body>
+
+<header>PSICOLOGÍA OCUPACIONAL – ENTREVISTAS</header>
+
+<!-- Sonido elegante opción 4 -->
+<audio id="audio1"><source src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg" type="audio/ogg"></audio>
+<audio id="audio2"><source src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg" type="audio/ogg"></audio>
+<audio id="audio3"><source src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg" type="audio/ogg"></audio>
+<audio id="audio4"><source src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg" type="audio/ogg"></audio>
+<audio id="audio5"><source src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg" type="audio/ogg"></audio>
+
+<div class="contenedor">
+
+  <div class="caja verde">
+    <div class="titulo">ENTREVISTA 1</div>
+    <button class="botonSonido" onclick="activarSonido(1)">🔊 Activar sonido</button>
+    <div id="n1" class="nombre"></div>
+    <div class="indicacion">Diríjase al consultorio</div>
+    <input oninput="actualizar(1, this.value)" placeholder="Nombre...">
+  </div>
+
+  <div class="caja amarillo">
+    <div class="titulo">ENTREVISTA 2</div>
+    <button class="botonSonido" onclick="activarSonido(2)">🔊 Activar sonido</button>
+    <div id="n2" class="nombre"></div>
+    <div class="indicacion">Diríjase al consultorio</div>
+    <input oninput="actualizar(2, this.value)" placeholder="Nombre...">
+  </div>
+
+  <div class="caja rojo">
+    <div class="titulo">ENTREVISTA 3</div>
+    <button class="botonSonido" onclick="activarSonido(3)">🔊 Activar sonido</button>
+    <div id="n3" class="nombre"></div>
+    <div class="indicacion">Diríjase al consultorio</div>
+    <input oninput="actualizar(3, this.value)" placeholder="Nombre...">
+  </div>
+
+  <div class="caja azul">
+    <div class="titulo">ENTREVISTA 4</div>
+    <button class="botonSonido" onclick="activarSonido(4)">🔊 Activar sonido</button>
+    <div id="n4" class="nombre"></div>
+    <div class="indicacion">Diríjase al consultorio</div>
+    <input oninput="actualizar(4, this.value)" placeholder="Nombre...">
+  </div>
+
+  <div class="caja morado">
+    <div class="titulo">ENTREVISTA 5</div>
+    <button class="botonSonido" onclick="activarSonido(5)">🔊 Activar sonido</button>
+    <div id="n5" class="nombre"></div>
+    <div class="indicacion">Diríjase al consultorio</div>
+    <input oninput="actualizar(5, this.value)" placeholder="Nombre...">
+  </div>
+
+</div>
+
+<script>
+let sonido = {1:false, 2:false, 3:false, 4:false, 5:false};
+
+function activarSonido(n){
+  sonido[n] = true;
+  document.getElementById("audio"+n).play().catch(()=>{});
+}
+
+function actualizar(n, valor){
+  document.getElementById("n"+n).innerText = valor.toUpperCase();
+  if(sonido[n]){
+    let a = document.getElementById("audio"+n);
+    a.currentTime = 0;
+    a.play().catch(()=>{});
+  }
+}
+</script>
+
+</body>
+</html>
